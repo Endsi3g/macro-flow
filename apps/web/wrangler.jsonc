@@ -1,6 +1,6 @@
 {
 	// Cloudflare config for the web app: Worker + static assets.
-	// Not deployed: nothing points at this Worker yet.
+	// Deployed to workers.dev as macro-web; no custom domain is attached.
 	// Build and stage first:
 	//   bun run build && bun run cf:stage
 	// Validate without deploying:
@@ -21,7 +21,12 @@
 		// Only /app routes run the Worker; everything else is static.
 		"run_worker_first": ["/app/*"],
 	},
-	// PREVIEW_URL is a secret, set with `wrangler secret put PREVIEW_URL`.
+	// Workers.dev only for now; no custom domain is attached.
+	"vars": {
+		// Document preview endpoint for the title lookup: the same public
+		// gateway the AWS routing Lambda calls. Not a secret.
+		"PREVIEW_URL": "https://gateway.macro.com/dss/documents/preview",
+	},
 	"workers_dev": true,
 	"observability": {
 		"enabled": true,
