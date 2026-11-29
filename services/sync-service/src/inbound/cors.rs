@@ -8,6 +8,7 @@ pub static ALLOWED_ORIGINS: &[&str] = &[
     "https://staging.macro.com",
     "https://www.macro.com",
     "https://macro.com",
+    "https://macro.minervaflow.app",
     "capacitor://localhost",
     "https://apollo-testing.macro.com",
 ];

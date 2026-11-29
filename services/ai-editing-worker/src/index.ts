@@ -18,6 +18,7 @@ const ALLOWED_ORIGINS = new Set([
   'https://dev.macro.com',
   'https://www.macro.com',
   'https://macro.com',
+  'https://macro.minervaflow.app',
   'http://tauri.localhost',
   'tauri://localhost',
 ]);

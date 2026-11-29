@@ -19,6 +19,7 @@
     "build": "vite build -c vite.config.ts && bun run postbuild:semver && bun run postbuild:bundle-manifest",
     "postbuild:semver": "echo $npm_package_version+$(git rev-parse --short HEAD) > ./dist/semver.txt",
     "postbuild:bundle-manifest": "bun ./scripts/write-bundle-manifest.mjs",
+    "cf:stage": "node ./scripts/build-cloudflare-site.mjs",
     "test": "bunx vitest run --fsModuleCache",
     "test:functional": "just test-functional",
     "i18n:status": "bun scripts/i18n-status.ts",

@@ -1,0 +1,39 @@
+# Cloudflare Workers Static Assets headers for the web app.
+#
+# Paths are the URLs the browser requests: the Vite production base is /app
+# (apps/web/vite.base.ts), so the deployed site must serve the build under /app/.
+#
+# Mirrors the AWS publish policy in apps/web/scripts/publish-web-assets.sh:
+# entrypoints (index.html, sw.js, *.json, *.txt) are never cached.
+#
+# Cloudflare behaviour (developers.cloudflare.com/workers/static-assets/headers):
+# - a splat (*) is only allowed at the end of a path;
+# - several matching rules combine, so a header set twice is comma-joined;
+#   use "! Cache-Control" before setting it again in a narrower rule;
+# - a header with no rule gets "public, max-age=0, must-revalidate".
+#
+# Deliberately NOT set: "/app/*" with immutable. It would also match SPA route
+# fallbacks (/app/<block>/<uuid>), which return index.html and must not be
+# cached as immutable. Hashed build files are currently flat in dist/ and cannot
+# be told apart from routes by path. Once the build emits them under a directory,
+# add (after the entrypoint rules below):
+#   /app/assets/*
+#     Cache-Control: public, max-age=31536000, immutable
+
+/app/
+  Cache-Control: no-store
+
+/app/index.html
+  Cache-Control: no-store
+
+/app/sw.js
+  Cache-Control: no-store
+
+/app/manifest.json
+  Cache-Control: no-store
+
+/app/bundle-manifest.json
+  Cache-Control: no-store
+
+/app/semver.txt
+  Cache-Control: no-store

@@ -1,0 +1,34 @@
+{
+	// Cloudflare config for the web app: Worker + static assets.
+	// Deployed to workers.dev as macro-web; no custom domain is attached.
+	// Build and stage first:
+	//   bun run build && bun run cf:stage
+	// Validate without deploying:
+	//   bunx wrangler deploy --dry-run --outdir .wrangler/dry-run
+	// Only attach a production route after the AWS-vs-Cloudflare parity checks.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "macro-web",
+	"main": "worker/title-worker.ts",
+	"compatibility_date": "2026-07-15",
+	// Staged output (see scripts/build-cloudflare-site.mjs): dist/ under app/,
+	// with _headers at the root, matching the AWS `app/` prefix.
+	"assets": {
+		"directory": "./.wrangler/site",
+		"binding": "ASSETS",
+		// The Worker owns the SPA fallback for /app (returns app/index.html),
+		// so the assets binding must return 404s instead of a root fallback.
+		"not_found_handling": "none",
+		// Only /app routes run the Worker; everything else is static.
+		"run_worker_first": ["/app/*"],
+	},
+	// Workers.dev only for now; no custom domain is attached.
+	"vars": {
+		// Document preview endpoint for the title lookup: the same public
+		// gateway the AWS routing Lambda calls. Not a secret.
+		"PREVIEW_URL": "https://gateway.macro.com/dss/documents/preview",
+	},
+	"workers_dev": true,
+	"observability": {
+		"enabled": true,
+	},
+}

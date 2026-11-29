@@ -354,7 +354,7 @@ where
     ) -> Result<(AccessToken, u64), TokenExchangeError> {
         match resource {
             McpResource::Harness => Ok((upstream, expires_in)),
-            McpResource::Chatgpt => {
+            McpResource::Chatgpt | McpResource::Claude => {
                 let client_name = self
                     .client_registrations
                     .find_client(client_id)

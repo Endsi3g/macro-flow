@@ -306,6 +306,11 @@ fn mcp_chatgpt_service_url_defaults_are_bases_without_a_trailing_slash() {
 }
 
 #[test]
+fn mcp_claude_service_url_parses() {
+    assert_parses_for_all_environments(McpClaudeServiceUrl::default_for_environment);
+}
+
+#[test]
 fn unfurl_service_url_parses() {
     assert_parses_for_all_environments(UnfurlServiceUrl::default_for_environment);
 }

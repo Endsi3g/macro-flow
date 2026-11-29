@@ -7,7 +7,8 @@ use crate::{
         models::{AccessToken, ClientRegistrationRequest},
     },
     test_support::{
-        ATTACKER_CODE_VERIFIER, ATTACKER_REDIRECT_URI, CHATGPT_RESOURCE, FakeOAuthProvider,
+        ATTACKER_CODE_VERIFIER, ATTACKER_REDIRECT_URI, CHATGPT_RESOURCE, CLAUDE_RESOURCE,
+        FakeOAuthProvider,
         GATEWAY_REDIRECT_URI, HARNESS_RESOURCE, Harness, LOOPBACK_REDIRECT_URI,
         MINTED_LIFETIME_CAP_SECONDS, REFRESHED_ACCESS_TOKEN, TRUSTED_REDIRECT_URI,
         UPSTREAM_ACCESS_TOKEN, UPSTREAM_EXPIRES_IN, UPSTREAM_REFRESH_TOKEN, VICTIM_CODE_VERIFIER,
@@ -1438,6 +1439,32 @@ async fn the_chatgpt_resource_gets_a_macro_api_token_naming_the_client() {
 
     // The upstream token lives an hour; the signer caps the minted one, and
     // expires_in reports the minted lifetime so the client refreshes in time.
+    assert_eq!(
+        response.access_token.as_str(),
+        "macro-api-token for upstream-access-token via test-client for 900s"
+    );
+    assert_eq!(response.expires_in, MINTED_LIFETIME_CAP_SECONDS);
+    assert_eq!(response.refresh_token.as_str(), UPSTREAM_REFRESH_TOKEN);
+}
+
+/// The Claude resource gets the same Macro API token as ChatGPT: it cannot
+/// look up the client either, so the token signs the client's name in.
+#[tokio::test]
+async fn the_claude_resource_gets_a_macro_api_token_naming_the_client() {
+    let harness = Harness::new();
+    let client_id = harness.register(&[TRUSTED_REDIRECT_URI]).await;
+    let code = harness
+        .complete_flow_to_code(&client_id, TRUSTED_REDIRECT_URI, VICTIM_CODE_VERIFIER)
+        .await;
+    let mut request = authorization_code_request(&code, &client_id);
+    request.resource = Some(CLAUDE_RESOURCE.to_owned());
+
+    let response = harness
+        .service
+        .exchange_token(request)
+        .await
+        .expect("code exchange should succeed");
+
     assert_eq!(
         response.access_token.as_str(),
         "macro-api-token for upstream-access-token via test-client for 900s"
