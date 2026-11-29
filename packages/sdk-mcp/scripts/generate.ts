@@ -30,6 +30,9 @@ import type {
 import { buildTools } from '../src/tools';
 
 const sdkRoot = fileURLToPath(new URL('../../sdk/', import.meta.url));
+// TypeScript names files with forward slashes, even on Windows, where
+// `fileURLToPath` returns backslashes; compare in that form.
+const sdkSourceRoot = `${sdkRoot}src/`.replaceAll('\\', '/');
 const outputPath = fileURLToPath(
   new URL('../src/generated/catalog.ts', import.meta.url)
 );
@@ -68,7 +71,7 @@ const errors = new Set<string>();
 
 function isSdkSource(file: ts.SourceFile) {
   return (
-    file.fileName.startsWith(`${sdkRoot}src/`) &&
+    file.fileName.startsWith(sdkSourceRoot) &&
     !file.fileName.endsWith('.test.ts')
   );
 }
@@ -663,7 +666,7 @@ const GROUP_ROUTING: Readonly<Record<string, string>> = {
 };
 
 function groupOf(declaration: ts.ClassDeclaration) {
-  const path = relative(`${sdkRoot}src`, declaration.getSourceFile().fileName);
+  const path = declaration.getSourceFile().fileName.slice(sdkSourceRoot.length);
   const [top, directory] = path.split('/');
   if (top !== 'entities' || !directory) return 'core';
   const named = GROUP_NAMES[directory];
@@ -925,7 +928,9 @@ const imports = [...handleDeclarations]
     const file = relative(
       dirname(outputPath),
       declaration.getSourceFile().fileName
-    ).replace(/\.ts$/, '');
+    )
+      .replaceAll('\\', '/')
+      .replace(/\.ts$/, '');
     return `import { ${name} } from '${file}';`;
   });
 
