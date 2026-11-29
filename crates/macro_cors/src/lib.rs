@@ -9,7 +9,7 @@ use axum::http::{
 };
 use tower_http::cors::{AllowOrigin, CorsLayer};
 
-static ALLOWED_ORIGINS: [&str; 11] = [
+static ALLOWED_ORIGINS: [&str; 12] = [
     "http://localhost:5173",
     "https://dashboarddev.macro.com",
     "https://dashboard.macro.com",
@@ -18,6 +18,9 @@ static ALLOWED_ORIGINS: [&str; 11] = [
     "https://staging.macro.com",
     "https://www.macro.com",
     "https://macro.com",
+    // The web app served by Cloudflare Workers Static Assets (see
+    // apps/web/wrangler.jsonc). Added before its macro.com host is attached.
+    "https://app-cf.macro.com",
     "http://tauri.localhost",
     "tauri://localhost",
     "https://apollo-testing.macro.com",
