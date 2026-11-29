@@ -18,9 +18,8 @@ static ALLOWED_ORIGINS: [&str; 12] = [
     "https://staging.macro.com",
     "https://www.macro.com",
     "https://macro.com",
-    // The web app served by Cloudflare Workers Static Assets (see
-    // apps/web/wrangler.jsonc). Added before its macro.com host is attached.
-    "https://app-cf.macro.com",
+    // The web app served by Cloudflare Workers (see apps/web/wrangler.jsonc).
+    "https://macro.minervaflow.app",
     "http://tauri.localhost",
     "tauri://localhost",
     "https://apollo-testing.macro.com",
