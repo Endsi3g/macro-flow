@@ -84,6 +84,7 @@
 			"packages/lexical-core",
 			"services/ai-editing-worker",
 			"services/mcp-chatgpt-worker",
+			"services/mcp-claude-worker",
 			"services/bots/anthropic-status-bot",
 			"services/bots/goalert-bot",
 			"services/bots/stripe-payment-bot",
