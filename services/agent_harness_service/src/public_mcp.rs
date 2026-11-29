@@ -263,10 +263,12 @@ async fn build_auth_proxy(
         "initialized MCP OAuth redirect URI policy"
     );
 
-    // The ChatGPT MCP server is its own Worker that the broker signs in for.
+    // The ChatGPT and Claude MCP servers are their own Workers that the broker
+    // signs in for; each gets Macro API tokens.
     let resources = McpResources::new(
         format!("{mcp_public_url}/mcp"),
         format!("{}/mcp", macro_service_urls::McpChatgptServiceUrl::new()?),
+        format!("{}/mcp", macro_service_urls::McpClaudeServiceUrl::new()?),
     );
     let auth_proxy = McpAuthProxyServiceImpl::new(McpAuthProxyServiceDeps {
         public_url: mcp_public_url,

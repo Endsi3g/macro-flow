@@ -63,6 +63,8 @@ pub const EMAIL_CODE: &str = "123456";
 pub const HARNESS_RESOURCE: &str = "https://mcp.macro.com/mcp";
 /// The ChatGPT MCP server, which gets Macro API tokens.
 pub const CHATGPT_RESOURCE: &str = "https://mcp-chatgpt.macro.com/mcp";
+/// The Claude MCP server, which gets Macro API tokens too.
+pub const CLAUDE_RESOURCE: &str = "https://mcp-claude.macro.com/mcp";
 
 /// The longest token the fake minter signs, like the harness's signer cap.
 pub const MINTED_LIFETIME_CAP_SECONDS: u64 = 900;
@@ -492,7 +494,11 @@ impl Harness {
             refresh_token_bindings: Arc::clone(&registry) as Arc<dyn RefreshTokenBindingStore>,
             oauth_provider: Arc::clone(&provider) as Arc<dyn OAuthProvider>,
             email_codes: Arc::clone(&email_codes) as Arc<dyn EmailCodeProvider>,
-            resources: McpResources::new(HARNESS_RESOURCE.to_owned(), CHATGPT_RESOURCE.to_owned()),
+            resources: McpResources::new(
+                HARNESS_RESOURCE.to_owned(),
+                CHATGPT_RESOURCE.to_owned(),
+                CLAUDE_RESOURCE.to_owned(),
+            ),
             macro_api_tokens: Arc::new(FakeMacroApiTokens),
         });
 

@@ -621,6 +621,14 @@ service_url! {
             dev: "https://mcp-chatgpt-worker-dev.macroverse.workers.dev",
             prod: "https://mcp-chatgpt-worker.macroverse.workers.dev",
         },
+        /// Claude MCP server base URL (a Cloudflare Worker). Append `/mcp` for
+        /// its transport endpoint, which is also its RFC 8707 resource: the
+        /// `McpPublicUrl` broker issues it Macro API tokens.
+        pub McpClaudeServiceUrl {
+            local: "http://localhost:8104",
+            dev: "https://mcp-claude-worker-dev.macroverse.workers.dev",
+            prod: "https://mcp-claude-worker.macroverse.workers.dev",
+        },
         /// Public integration callback base, preserving registered OAuth redirect URIs.
         pub CognitionPublicUrl {
             local: "http://localhost:8101/cognition",
