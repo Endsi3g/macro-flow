@@ -393,3 +393,64 @@ constant (and the runner, if needed) and run `cargo x workflows`.
     `ios-release/prd`, used by the iOS workflows
   - `POSTHOG_API_KEY` (already present) — embedded as `VITE_POSTHOG_API_KEY`
     in the release build
+
+## New owner checklist
+
+Everything below is outside the repository; the rest of the release path is
+already in it. Do these once, in order.
+
+**Apple Developer account** (paid program, developer.apple.com)
+
+1. Note your **Team ID** (Membership details). The repository hard-codes the
+   previous one, `TY74Q77JBD`, in `tauri/src-tauri/gen/apple/project.yml` (three
+   targets), `app.xcodeproj/project.pbxproj` and
+   `tauri/src-tauri/.well-known/apple-app-site-association`. Replace it
+   everywhere (`git grep TY74Q77JBD`).
+2. Pick your bundle id. The repository uses `com.macro.app.prod` plus
+   `.ShareExtension` and `.NotificationServiceExtension`, and the app group
+   `group.com.macro.app.prod`. If you change them, change every place
+   `git grep com.macro.app.prod` finds (`tauri.conf.json` `identifier`,
+   `project.yml`, the three `.entitlements` files, the Swift code that reads
+   the app group). Register the three App IDs and the app group under
+   Identifiers, with the capabilities the entitlements use: Push
+   Notifications, Associated Domains, App Groups, Communication
+   Notifications, Time Sensitive Notifications.
+3. Optionally create an **Apple Distribution** certificate (see Doppler below).
+4. Create an **APNs** key for push and give it to the backend that sends
+   notifications (the build does not use it).
+
+**App Store Connect**
+
+5. Create the app record with that bundle id and the name `macro`.
+6. Create a **Team API key** with the **App Manager** role (Users and Access →
+   Integrations → Team Keys). Download `AuthKey_<ID>.p8` once; note the Key ID
+   and Issuer ID.
+7. Fill in the listing, privacy answers, screenshots and pricing; App Review
+   will not approve without them. Export compliance is answered by the build
+   (`ITSAppUsesNonExemptEncryption=false`).
+
+**Domains.** The app declares Associated Domains and deep-link hosts
+`macro.com`, `dev.macro.com`, `staging.macro.com` (the app entitlements,
+`project.yml`, and `plugins.deep-link` in `tauri.conf.json`). Replace them with
+domains you control. Each must serve `/.well-known/apple-app-site-association`
+(the file above with your Team ID and bundle id) over HTTPS without a redirect,
+and `/app/*` pages. Until then universal links will not open the app; the
+`macro://` scheme still works.
+
+**Doppler** (project `ios-release`, config `prd`): `APPLE_API_KEY_ID`,
+`APPLE_API_ISSUER`, `APPLE_API_PRIVATE_KEY` (contents of the `.p8`); optionally
+`APPLE_DISTRIBUTION_CERTIFICATE_BASE64` and `..._PASSWORD`. Then create a
+read-only service token for that config.
+
+**GitHub** (repository settings): secrets `IOS_RELEASE_DOPPLER_TOKEN` (that
+token), `POSTHOG_API_KEY`, and `APPETIZE_API_TOKEN` (only for the `ios-preview`
+simulator label); labels `ios-update`, `skip-ios-update`, `ios-preview`. The
+workflows run on Namespace macOS runners (`nscloud-macos-tahoe-slim-arm64-*`),
+so the account needs Namespace, or change `Runner::MacOsTahoeArm` in
+`xtask_workflows` and run `cargo x workflows`.
+
+**First release.** Upload the first build by hand from a Mac (`doppler run
+--project ios-release --config prd -- just ios-release`) and let it finish
+processing, then use the `ios-update` label flow above. The minimum iOS version
+is 16.4 (`tauri.conf.json`, `project.yml`, the Xcode project); keep the three
+equal and at or above the web app's browser floor (`apps/web/AGENTS.md`).
