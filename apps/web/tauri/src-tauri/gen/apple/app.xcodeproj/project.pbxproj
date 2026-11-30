@@ -344,15 +344,15 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					017A206CDE07C3F290D7A4FA = {
-						DevelopmentTeam = TY74Q77JBD;
+						DevelopmentTeam = NHMPLN46TN;
 						ProvisioningStyle = Automatic;
 					};
 					097A73617A3B881FE560AF51 = {
-						DevelopmentTeam = TY74Q77JBD;
+						DevelopmentTeam = NHMPLN46TN;
 						ProvisioningStyle = Automatic;
 					};
 					E86255CB8A1836C0BF0C0E14 = {
-						DevelopmentTeam = TY74Q77JBD;
+						DevelopmentTeam = NHMPLN46TN;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -467,7 +467,7 @@
 				);
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -494,7 +494,7 @@
 				CODE_SIGN_ENTITLEMENTS = app_iOS/app_iOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				ENABLE_BITCODE = NO;
 				ENABLE_DEBUG_DYLIB = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
@@ -528,7 +528,7 @@
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -611,7 +611,7 @@
 				CODE_SIGN_ENTITLEMENTS = app_iOS/app_iOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				ENABLE_BITCODE = NO;
 				ENABLE_DEBUG_DYLIB = NO;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
@@ -645,7 +645,7 @@
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -668,7 +668,7 @@
 				);
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = TY74Q77JBD;
+				DEVELOPMENT_TEAM = NHMPLN46TN;
 				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

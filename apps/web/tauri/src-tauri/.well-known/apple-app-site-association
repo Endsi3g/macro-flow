@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TY74Q77JBD.com.macro.app.prod"],
+        "appIDs": ["NHMPLN46TN.app.minervaflow.macro"],
         "components": [
           {
             "/": "/app/*",

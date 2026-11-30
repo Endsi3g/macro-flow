@@ -15,7 +15,7 @@ settingGroups:
     base:
       PRODUCT_NAME: macro
       PRODUCT_BUNDLE_IDENTIFIER: app.minervaflow.macro
-      DEVELOPMENT_TEAM: TY74Q77JBD
+      DEVELOPMENT_TEAM: NHMPLN46TN
       CODE_SIGN_STYLE: Automatic
       CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
 targetTemplates:
@@ -167,7 +167,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.minervaflow.macro.ShareExtension
-        DEVELOPMENT_TEAM: TY74Q77JBD
+        DEVELOPMENT_TEAM: NHMPLN46TN
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
         ARCHS: [arm64]
@@ -190,7 +190,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.minervaflow.macro.NotificationServiceExtension
-        DEVELOPMENT_TEAM: TY74Q77JBD
+        DEVELOPMENT_TEAM: NHMPLN46TN
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: YES
         ARCHS: [arm64]
