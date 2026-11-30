@@ -406,10 +406,10 @@ already in it. Do these once, in order.
    targets), `app.xcodeproj/project.pbxproj` and
    `tauri/src-tauri/.well-known/apple-app-site-association`. Replace it
    everywhere (`git grep TY74Q77JBD`).
-2. Pick your bundle id. The repository uses `com.macro.app.prod` plus
+2. Pick your bundle id. The repository uses `app.minervaflow.macro` plus
    `.ShareExtension` and `.NotificationServiceExtension`, and the app group
-   `group.com.macro.app.prod`. If you change them, change every place
-   `git grep com.macro.app.prod` finds (`tauri.conf.json` `identifier`,
+   `group.app.minervaflow.macro`. If you change them, change every place
+   `git grep app.minervaflow.macro` finds (`tauri.conf.json` `identifier`,
    `project.yml`, the three `.entitlements` files, the Swift code that reads
    the app group). Register the three App IDs and the app group under
    Identifiers, with the capabilities the entitlements use: Push

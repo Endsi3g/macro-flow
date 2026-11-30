@@ -3,9 +3,9 @@ import { expect, test, vi } from 'vitest';
 import { manualSigningProject, signingProfiles } from './ios-signing.mjs';
 
 const identifiers = [
-  'com.macro.app.prod',
-  'com.macro.app.prod.ShareExtension',
-  'com.macro.app.prod.NotificationServiceExtension',
+  'app.minervaflow.macro',
+  'app.minervaflow.macro.ShareExtension',
+  'app.minervaflow.macro.NotificationServiceExtension',
 ];
 const bundles = identifiers.map((identifier, index) => ({
   id: `bundle-${index}`,
