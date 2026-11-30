@@ -1,6 +1,6 @@
 [package]
 authors = ["you"]
-description = "A Tauri App"
+description = "Minerva Flow Macro : un espace de travail unifié pour écrire, organiser et collaborer sur vos documents, avec l'aide de l'IA."
 edition.workspace = true
 license = ""
 name = "app"
